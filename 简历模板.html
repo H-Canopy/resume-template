@@ -1,0 +1,791 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>个人简历</title>
+<style>
+  @page {
+    size: A4;
+    margin: 0;
+  }
+
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+
+  body {
+    font-family: "PingFang SC", "Microsoft YaHei", "Hiragino Sans GB", "Heiti SC", "Noto Sans SC", sans-serif;
+    background: #e8ecf1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 40px 20px;
+    color: #2c3e50;
+    line-height: 1.6;
+  }
+
+  .resume {
+    width: 794px;
+    min-height: 1123px;
+    background: #fff;
+    box-shadow: 0 4px 24px rgba(0,0,0,0.12);
+    display: flex;
+    border-radius: 4px;
+    overflow: hidden;
+  }
+
+  /* ===== 左侧栏 ===== */
+  .sidebar {
+    width: 240px;
+    background: #1a2332;
+    color: #c8d6e5;
+    padding: 40px 28px 30px;
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
+    flex-shrink: 0;
+  }
+
+  .photo-box {
+    width: 140px;
+    height: 140px;
+    border-radius: 50%;
+    background: #2c3e50;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 3px solid #3498db;
+    overflow: hidden;
+    position: relative;
+    transition: border-color 0.3s;
+    cursor: pointer;
+  }
+
+  .photo-box:hover {
+    border-color: #5dade2;
+  }
+
+  .photo-placeholder {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #2c3e50;
+  }
+
+  .photo-placeholder svg {
+    width: 50px;
+    height: 50px;
+    opacity: 0.6;
+  }
+
+  .photo-box img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: none;
+  }
+
+  .sidebar-section h3 {
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    color: #3498db;
+    margin-bottom: 12px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid rgba(52,152,219,0.3);
+  }
+
+  .info-item {
+    margin-bottom: 10px;
+    font-size: 13px;
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+  }
+
+  .info-item .icon {
+    width: 16px;
+    height: 16px;
+    flex-shrink: 0;
+    margin-top: 2px;
+    opacity: 0.7;
+  }
+
+  .info-item .icon svg {
+    width: 16px;
+    height: 16px;
+    fill: #3498db;
+  }
+
+  .info-item span {
+    color: #aab7c4;
+    font-size: 12px;
+    line-height: 1.5;
+  }
+
+  .skill-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .skill-tag {
+    font-size: 11px;
+    background: rgba(52,152,219,0.15);
+    color: #74b9ff;
+    padding: 4px 10px;
+    border-radius: 12px;
+    border: 1px solid rgba(52,152,219,0.25);
+    white-space: nowrap;
+  }
+
+  .cert-item {
+    font-size: 12px;
+    color: #aab7c4;
+    margin-bottom: 6px;
+    padding-left: 10px;
+    border-left: 2px solid #3498db;
+  }
+
+  .fill-placeholder {
+    color: rgba(255,255,255,0.2);
+    font-size: 12px;
+    font-style: italic;
+  }
+
+  /* ===== 右侧主体 ===== */
+  .main {
+    flex: 1;
+    padding: 40px 36px 30px;
+    display: flex;
+    flex-direction: column;
+    gap: 26px;
+  }
+
+  .header {
+    border-bottom: 2px solid #3498db;
+    padding-bottom: 20px;
+  }
+
+  .header .name {
+    font-size: 32px;
+    font-weight: 700;
+    color: #1a2332;
+    letter-spacing: 2px;
+  }
+
+  .header .subtitle {
+    font-size: 14px;
+    color: #636e72;
+    margin-top: 6px;
+    font-weight: 400;
+  }
+
+  .section-title {
+    font-size: 16px;
+    font-weight: 700;
+    color: #1a2332;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 14px;
+  }
+
+  .section-title::before {
+    content: '';
+    width: 4px;
+    height: 18px;
+    background: #3498db;
+    border-radius: 2px;
+    flex-shrink: 0;
+  }
+
+  .edu-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    margin-bottom: 4px;
+  }
+
+  .edu-row .school {
+    font-size: 15px;
+    font-weight: 600;
+    color: #1a2332;
+  }
+
+  .edu-row .date {
+    font-size: 12px;
+    color: #636e72;
+    flex-shrink: 0;
+  }
+
+  .edu-detail {
+    font-size: 13px;
+    color: #636e72;
+  }
+
+  .exp-item {
+    margin-bottom: 16px;
+  }
+
+  .exp-item:last-child {
+    margin-bottom: 0;
+  }
+
+  .exp-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    margin-bottom: 5px;
+  }
+
+  .exp-header .exp-title {
+    font-size: 15px;
+    font-weight: 600;
+    color: #1a2332;
+  }
+
+  .exp-header .exp-date {
+    font-size: 12px;
+    color: #636e72;
+    flex-shrink: 0;
+  }
+
+  .exp-title-desc {
+    font-size: 13px;
+    font-weight: 400;
+    color: #636e72;
+    line-height: 1.6;
+  }
+
+  .exp-org {
+    font-size: 12px;
+    color: #3498db;
+    margin-bottom: 6px;
+  }
+
+  .exp-details {
+    list-style: none;
+    padding: 0;
+  }
+
+  .exp-details li {
+    font-size: 13px;
+    color: #4a5568;
+    padding-left: 16px;
+    position: relative;
+    margin-bottom: 5px;
+    line-height: 1.6;
+  }
+
+  .exp-details li::before {
+    content: '';
+    position: absolute;
+    left: 2px;
+    top: 7px;
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: #3498db;
+    opacity: 0.7;
+  }
+
+  .exp-details li strong {
+    color: #1a2332;
+  }
+
+  /* ===== 底部提示 ===== */
+  .tip {
+    background: #fff3cd;
+    border: 1px dashed #ffc107;
+    color: #856404;
+    font-size: 11px;
+    padding: 6px 10px;
+    border-radius: 4px;
+    margin-top: 8px;
+  }
+
+  .tip a {
+    color: #3498db;
+  }
+
+  /* ===== 模板标注 ===== */
+  .template-badge {
+    display: inline-block;
+    font-size: 10px;
+    background: rgba(52,152,219,0.12);
+    color: #3498db;
+    padding: 1px 7px;
+    border-radius: 3px;
+    margin-left: 6px;
+    vertical-align: middle;
+    font-weight: 400;
+    letter-spacing: 1px;
+  }
+
+  /* 打印优化 */
+  @media print {
+    body {
+      background: #fff;
+      padding: 0;
+    }
+    .resume {
+      width: 100%;
+      box-shadow: none;
+      border-radius: 0;
+    }
+    .sidebar {
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+    .tip, .guide {
+      display: none;
+    }
+    .page-break {
+      page-break-before: always;
+    }
+    .template-badge {
+      display: none;
+    }
+  }
+
+  /* ===== 第2页：使用教程 ===== */
+  .guide {
+    width: 794px;
+    min-height: 1123px;
+    background: #fff;
+    box-shadow: 0 4px 24px rgba(0,0,0,0.12);
+    border-radius: 4px;
+    padding: 48px 52px;
+    color: #2c3e50;
+    margin: 40px auto 0;
+    page-break-before: always;
+  }
+
+  .guide h1 {
+    font-size: 26px;
+    color: #1a2332;
+    border-bottom: 3px solid #3498db;
+    padding-bottom: 14px;
+    margin-bottom: 32px;
+    letter-spacing: 2px;
+  }
+
+  .guide h2 {
+    font-size: 18px;
+    color: #1a2332;
+    margin: 28px 0 12px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .guide h2 .num {
+    width: 28px;
+    height: 28px;
+    background: #3498db;
+    color: #fff;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 14px;
+    flex-shrink: 0;
+  }
+
+  .guide .method-label {
+    display: inline-block;
+    font-size: 12px;
+    padding: 3px 10px;
+    border-radius: 4px;
+    margin-left: 6px;
+    vertical-align: middle;
+  }
+
+  .method-manual {
+    background: #e8f4fd;
+    color: #2471a3;
+  }
+
+  .method-ai {
+    background: #e8f8e8;
+    color: #27ae60;
+  }
+
+  .guide p, .guide li {
+    font-size: 14px;
+    color: #4a5568;
+    line-height: 1.8;
+  }
+
+  .guide ul {
+    padding-left: 20px;
+  }
+
+  .guide ul li {
+    margin-bottom: 6px;
+  }
+
+  .prompt-box {
+    background: #1a2332;
+    color: #74b9ff;
+    padding: 18px 22px;
+    border-radius: 8px;
+    font-size: 14px;
+    line-height: 1.8;
+    margin: 12px 0;
+    font-family: "SF Mono", "Consolas", "Courier New", monospace;
+  }
+
+  .prompt-box .highlight {
+    color: #f1c40f;
+  }
+
+  .tip-box {
+    background: #fff8e1;
+    border-left: 4px solid #f39c12;
+    padding: 12px 16px;
+    margin: 16px 0;
+    font-size: 13px;
+    color: #7d6608;
+    border-radius: 0 6px 6px 0;
+  }
+
+  .steps-list {
+    list-style: none;
+    padding: 0;
+  }
+
+  .steps-list li {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    margin-bottom: 14px;
+  }
+
+  .steps-list .step-num {
+    width: 24px;
+    height: 24px;
+    background: #ecf0f1;
+    color: #2c3e50;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 13px;
+    font-weight: 600;
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+
+  .color-swatch {
+    display: inline-block;
+    width: 16px;
+    height: 16px;
+    border-radius: 3px;
+    vertical-align: middle;
+    margin: 0 4px;
+    border: 1px solid #ddd;
+  }
+
+  @media screen and (max-width: 820px) {
+    .resume {
+      width: 100%;
+      flex-direction: column;
+    }
+    .sidebar {
+      width: 100%;
+      flex-direction: row;
+      flex-wrap: wrap;
+      padding: 24px;
+      gap: 16px;
+    }
+    .sidebar-section {
+      flex: 1 1 45%;
+    }
+  }
+</style>
+</head>
+<body>
+
+<div class="resume">
+
+  <!-- ======== 左侧栏 ======== -->
+  <aside class="sidebar">
+
+    <!-- 大头照 -->
+    <div class="photo-box" title="点击上传大头照">
+      <div class="photo-placeholder" id="photoPlaceholder">
+        <svg viewBox="0 0 24 24">
+          <path fill="#5dade2" d="M12 12c2.7 0 4.8-2.1 4.8-4.8S14.7 2.4 12 2.4 7.2 4.5 7.2 7.2 9.3 12 12 12zm0 2.4c-3.2 0-9.6 1.6-9.6 4.8v2.4h19.2v-2.4c0-3.2-6.4-4.8-9.6-4.8z"/>
+        </svg>
+      </div>
+      <img id="photoImg" src="" alt="大头照" style="display:none;" />
+    </div>
+
+    <!-- 基本信息 -->
+    <div class="sidebar-section">
+      <h3>基本信息</h3>
+      <div class="info-item">
+        <div class="icon"><svg viewBox="0 0 24 24"><path fill="#3498db" d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg></div>
+        <span>—— 填写城市 ——</span>
+      </div>
+      <div class="info-item">
+        <div class="icon"><svg viewBox="0 0 24 24"><path fill="#3498db" d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg></div>
+        <span>—— 填写邮箱 ——</span>
+      </div>
+      <div class="info-item">
+        <div class="icon"><svg viewBox="0 0 24 24"><path fill="#3498db" d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg></div>
+        <span>—— 填写手机号 ——</span>
+      </div>
+      <div class="info-item">
+        <div class="icon"><svg viewBox="0 0 24 24"><path fill="#3498db" d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg></div>
+        <span>—— 填写年龄 ——</span>
+      </div>
+    </div>
+
+    <!-- 专业技能 -->
+    <div class="sidebar-section">
+      <h3>专业技能</h3>
+      <div class="skill-tags">
+        <span class="skill-tag">——</span>
+        <span class="skill-tag">——</span>
+        <span class="skill-tag">——</span>
+        <span class="skill-tag">——</span>
+        <span class="skill-tag">——</span>
+        <span class="skill-tag">——</span>
+      </div>
+    </div>
+
+    <!-- 证书与语言 -->
+    <div class="sidebar-section">
+      <h3>证书与语言</h3>
+      <div class="cert-item">—— 填写证书 ——</div>
+      <div class="cert-item">—— 填写语言水平 ——</div>
+    </div>
+
+    <!-- 社交 / 其他 -->
+    <div class="sidebar-section">
+      <h3>其他</h3>
+      <div class="info-item">
+        <span style="color:#aab7c4;">—— 选填：GitHub / 主页 / 社交平台 ——</span>
+      </div>
+    </div>
+  </aside>
+
+  <!-- ======== 右侧主体 ======== -->
+  <main class="main">
+
+    <!-- 头部 -->
+    <div class="header">
+      <div class="name">姓 名 <span class="template-badge">模板</span></div>
+      <div class="subtitle">—— 学校 · 专业 · 年级 ——</div>
+      <div class="subtitle" style="margin-top:2px;color:#3498db;">求职方向：—— / ——</div>
+    </div>
+
+    <!-- 自我评价 -->
+    <section>
+      <div class="section-title">自我评价</div>
+      <p style="font-size:13px;color:#636e72;line-height:1.8;font-style:italic;">
+        —— 用 2-3 句话总结核心优势、专业能力和职业目标 ——
+      </p>
+    </section>
+
+    <!-- 教育背景 -->
+    <section>
+      <div class="section-title">教育背景</div>
+      <div class="edu-row">
+        <span class="school">—— 学校名称 ——</span>
+        <span class="date">20XX - 20XX</span>
+      </div>
+      <div class="edu-detail">—— 学历 · 专业 · 年级 ——</div>
+    </section>
+
+    <!-- 竞赛与项目经历 -->
+    <section>
+      <div class="section-title">竞赛与项目经历</div>
+
+      <div class="exp-item">
+        <div class="exp-header">
+          <span class="exp-title">—— 项目 / 竞赛名称 ——</span>
+          <span class="exp-date">20XX</span>
+        </div>
+        <div class="exp-org">—— 级别 / 角色 ——</div>
+        <ul class="exp-details">
+          <li>—— 描述贡献或成果 ——</li>
+          <li>—— 体现能力或技术的第二点 ——</li>
+        </ul>
+      </div>
+
+      <div class="exp-item">
+        <div class="exp-header">
+          <span class="exp-title">—— 项目 / 竞赛名称 ——</span>
+          <span class="exp-date">20XX</span>
+        </div>
+        <div class="exp-org">—— 级别 / 角色 ——</div>
+        <ul class="exp-details">
+          <li>—— 描述贡献或成果 ——</li>
+          <li>—— 体现能力或技术的第二点 ——</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- 工作经历 -->
+    <section>
+      <div class="section-title">工作经历</div>
+      <div class="exp-item">
+        <div class="exp-header">
+          <span class="exp-title">—— 公司 / 职位 ——</span>
+          <span class="exp-date">20XX - 20XX</span>
+        </div>
+        <ul class="exp-details">
+          <li>—— 描述工作内容与成果 ——</li>
+          <li>—— 用数据量化贡献 ——</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- 实践经历 -->
+    <section>
+      <div class="section-title">实践经历</div>
+      <div class="exp-item">
+        <div class="exp-header">
+          <span class="exp-title">—— 经历名称 ——</span>
+          <span class="exp-date">20XX</span>
+        </div>
+        <ul class="exp-details">
+          <li>—— 描述内容与成果 ——</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- 志愿服务 -->
+    <section>
+      <div class="section-title">志愿服务</div>
+      <div class="exp-item">
+        <div class="exp-header">
+          <span class="exp-title">—— 志愿活动 ——</span>
+          <span class="exp-title-desc">—— 简短描述 ——</span>
+        </div>
+      </div>
+    </section>
+
+  </main>
+</div>
+
+<!-- 底部提示 -->
+<div class="tip" style="max-width:794px;margin:16px auto 0;text-align:center;">
+  用记事本 / VS Code 打开，把「——」替换为你的信息 | 点击左侧圆形区域上传大头照 | Ctrl+P 打印 PDF
+</div>
+
+<script>
+  const photoBox = document.querySelector('.photo-box');
+  const photoPlaceholder = document.getElementById('photoPlaceholder');
+  const photoImg = document.getElementById('photoImg');
+
+  const fileInput = document.createElement('input');
+  fileInput.type = 'file';
+  fileInput.accept = 'image/*';
+  fileInput.style.display = 'none';
+  document.body.appendChild(fileInput);
+
+  photoBox.addEventListener('click', () => { fileInput.click(); });
+
+  fileInput.addEventListener('change', (e) => {
+    const file = e.target.files[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = (ev) => {
+      photoImg.src = ev.target.result;
+      photoImg.style.display = 'block';
+      photoPlaceholder.style.display = 'none';
+    };
+    reader.readAsDataURL(file);
+  });
+
+  photoBox.addEventListener('dragover', (e) => {
+    e.preventDefault();
+    photoBox.style.borderColor = '#5dade2';
+  });
+  photoBox.addEventListener('dragleave', () => {
+    photoBox.style.borderColor = '#3498db';
+  });
+  photoBox.addEventListener('drop', (e) => {
+    e.preventDefault();
+    photoBox.style.borderColor = '#3498db';
+    const file = e.dataTransfer.files[0];
+    if (!file || !file.type.startsWith('image/')) return;
+    const reader = new FileReader();
+    reader.onload = (ev) => {
+      photoImg.src = ev.target.result;
+      photoImg.style.display = 'block';
+      photoPlaceholder.style.display = 'none';
+    };
+    reader.readAsDataURL(file);
+  });
+</script>
+
+<!-- ======== 第2页：使用教程 ======== -->
+<div class="guide">
+
+  <h1>简历模板使用教程</h1>
+
+  <h2><span class="num">1</span> 手动编辑 <span class="method-label method-manual">新手友好</span></h2>
+  <ul class="steps-list">
+    <li><span class="step-num">1</span> 用<strong>记事本</strong>或 <strong>VS Code</strong> 打开这个 .html 文件</li>
+    <li><span class="step-num">2</span> 找到每个「——」占位处，替换成你的<strong>真实信息</strong></li>
+    <li><span class="step-num">3</span> 保存后<strong>双击用浏览器打开</strong>查看效果</li>
+    <li><span class="step-num">4</span> 点击左侧圆形区域<strong>上传大头照</strong>（或拖拽图片）</li>
+  </ul>
+
+  <h2><span class="num">2</span> 用 AI 生成 <span class="method-label method-ai">推荐</span></h2>
+  <p>复制下面这句话发给<strong>牛马AI</strong>（Newmax），AI 自动帮你填好：</p>
+
+  <div class="prompt-box">
+    帮我填简历：我叫<span class="highlight">罗辑</span>，<span class="highlight">XX大学</span><span class="highlight">社会学</span>专业<span class="highlight">副教授</span>，
+    手机<span class="highlight">187xxxx</span>，邮箱<span class="highlight">luoji@xx.edu.cn</span>，
+    求职方向<span class="highlight">高校教职 / 社会学科研</span>。
+    <br><br>
+    技能：<span class="highlight">社会学研究、宇宙社会学、数据分析、学术写作</span>。
+    <br>
+    工作经历：<span class="highlight">XX大学社会学系讲师/副教授，承担本科社会学概论、社会研究方法等课程教学</span>。
+    <br>
+    项目经历：<span class="highlight">主持校级社科基金项目1项，发表CSSCI论文4篇，研究方向为宇宙社会学理论建构</span>。
+    <br><br>
+    把以上信息更新到桌面上的 <strong>简历模板.html</strong> 文件里。
+  </div>
+
+  <div class="tip-box">
+    把上面「罗辑」的信息换成你自己的（严肃脸），越详细 AI 生成的简历越好。
+  </div>
+
+  <h2><span class="num">3</span> 打印为 PDF</h2>
+  <ul class="steps-list">
+    <li><span class="step-num">1</span> 用 <strong>Chrome 浏览器</strong>打开填好的 .html 文件</li>
+    <li><span class="step-num">2</span> 按 <strong>Ctrl + P</strong>（Mac 用 Cmd + P）</li>
+    <li><span class="step-num">3</span> 目标打印机选「<strong>另存为 PDF</strong>」</li>
+    <li><span class="step-num">4</span> 边距选「<strong>无</strong>」，勾选「<strong>背景图形</strong>」</li>
+    <li><span class="step-num">5</span> 保存，一份漂亮的 PDF 简历就搞定了</li>
+  </ul>
+
+  <h2><span class="num">4</span> 进阶：换配色</h2>
+  <p>用编辑器打开文件，替换以下颜色：</p>
+  <ul>
+    <li><span class="color-swatch" style="background:#3498db;"></span> <code>#3498db</code> 主题色（标题下划线、图标、标签等）</li>
+    <li><span class="color-swatch" style="background:#1a2332;"></span> <code>#1a2332</code> 侧边栏背景色</li>
+  </ul>
+
+  <div class="tip-box" style="margin-top:24px;">
+    还没有<strong>牛马AI</strong>？访问 <strong>newmax.app</strong> 下载，让 AI 帮你写简历、改代码、做 PPT。
+  </div>
+
+</div>
+
+</body>
+</html>
